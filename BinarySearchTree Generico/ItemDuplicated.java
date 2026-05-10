@@ -3,7 +3,7 @@ public class ItemDuplicated extends Exception {
         super(message);
     }
     public ItemDuplicated() {
-        super();
+        super("Item duplicado encontrado.");
     }
     
 }
