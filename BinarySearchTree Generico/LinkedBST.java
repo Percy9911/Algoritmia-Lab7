@@ -8,30 +8,41 @@ public class LinkedBST<E> implements BinarySearchTree<E> {
             this.left = null;
             this.right = null;
         }
+        
+    }
+    private class NodeQueue {
+        private class QNode { Node data; QNode next; QNode(Node d){ data=d; next=null; } }
+        private QNode head, tail;
+        void enqueue(Node n) {
+            QNode q = new QNode(n);
+            if (tail != null) tail.next = q;
+            tail = q;
+            if (head == null) head = q;
+        }
+        Node dequeue() {
+            if (head == null) return null;
+            Node d = head.data;
+            head = head.next;
+            if (head == null) tail = null;
+            return d;
+        }
+        boolean isEmpty() { return head == null; }
+        int size() { int c=0; QNode cur=head; while(cur!=null){c++;cur=cur.next;} return c; }
     }
     private Node root;
-    public LinkedBST() {
+    public LinkedBST() { 
         this.root = null;
     }
     public void insert(E data) throws ItemDuplicated {
         root = insertRec(root, data);
     }
-    public void delete(E data) throws ItemNoFound {
-        root = deleteRec(root, data);
+    private Node insertRec(Node node, E data) throws ItemDuplicated {
+        if (node == null) return new Node(data);
+        int cmp = data.compareTo(node.data);
+        if (cmp == 0) throw new ItemDuplicated("El elemento " + data + " ya existe en el BST.");
+        if (cmp < 0)  node.left  = insertRec(node.left,  data);
+        else          node.right = insertRec(node.right, data);
+        return node;
     }
-    public E search(E data) throws ItemNoFound {
-        Node result = searchRec(root, data);
-        if (result == null) {
-            throw new ItemNoFound("Item not found: " + data);
-        }
-        return result.data;
-    }
-    public boolean isEmpty() {
-        return root == null;
-    }
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        toStringRec(root, sb, 0);
-        return sb.toString();
-    }
+
 }
