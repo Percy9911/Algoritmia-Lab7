@@ -3,7 +3,7 @@ public class ItemNoFound extends Exception {
         super(message);
     }
     public ItemNoFound() {
-        super();
+        super("Item no encontrado en el BST.");
     }
     
 }
